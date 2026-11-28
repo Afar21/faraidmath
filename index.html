@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaraidMath – Pecahan & Perbandingan</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Amiri&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--p:#0F766E;--pt:#0F766E;--a:#F59E0B;--tx:#0F172A;--card:#fff;--bd:#D2E3E0;--hero:#0B1F3A;
+--bg:color-mix(in srgb,var(--p) 7%,#fff);--soft:color-mix(in srgb,var(--p) 16%,var(--card))}
+html.dark{--tx:#E6EEF8;--card:#152033;--bd:#2B3B57;--hero:#050B18;--bg:color-mix(in srgb,var(--p) 10%,#0A1220)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(1100px 520px at 50% -120px,var(--soft),var(--bg));background-attachment:fixed;color:var(--tx);transition:background .3s,color .3s}
+.ar{font-family:Amiri,serif;font-size:1.6rem;line-height:2.4rem;direction:rtl;text-align:right;color:var(--pt)}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--a);border-radius:1rem;padding:1.25rem;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.btn{background:var(--p);color:#fff;padding:.55rem 1.1rem;border-radius:.75rem;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn.g{background:var(--a);color:#1a1200}.btn.o{background:transparent;color:var(--pt);border:1px solid var(--p)}
+.in{border:1px solid var(--bd);border-radius:.6rem;padding:.45rem .7rem;width:100%;background:var(--card);color:var(--tx)}
+.hero{background:linear-gradient(135deg,var(--hero) 30%,var(--p));position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:repeating-conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.07) 0 25%,transparent 0 50%);background-size:44px 44px}
+.hero>*{position:relative}
+.nav{background:color-mix(in srgb,var(--card) 92%,transparent);border-bottom:1px solid var(--bd)}
+.st{padding:.45rem .9rem;border-radius:.7rem;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;font-size:.9rem}
+.st.on{background:var(--p);color:#fff;border-color:var(--p)}
+h3{font-weight:800;color:var(--pt);font-size:1.15rem;margin:1.3rem 0 .4rem}
+.box{background:color-mix(in srgb,var(--a) 14%,var(--card));border-left:4px solid var(--a);border-radius:.6rem;padding:.7rem 1rem;margin:.6rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--bd);padding:.4rem .6rem;text-align:left}th{background:var(--soft)}
+.text-emerald-800{color:var(--pt)!important}
+.sec{display:none}.sec.on{display:block}p{margin:.4rem 0}li{margin:.2rem 0}
+</style></head>
+<body>
+<!-- ===== NAVBAR ===== -->
+<nav class="nav sticky top-0 z-40 backdrop-blur">
+<div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center gap-2">
+<b class="text-emerald-800 text-lg mr-auto">FaraidMath</b>
+<button class="st" onclick="go('home')">Beranda</button>
+<button class="st" onclick="go('materi')">Materi &amp; Simulator</button>
+<button class="st" onclick="go('kuis')">Kuis Evaluasi</button>
+<button class="st" onclick="openShare()">Bagikan / QR Code</button>
+<button class="st" onclick="togglePanel()">🎨 Tampilan &amp; Musik</button><button class="st" onclick="go('admin')" title="Panel Guru">🔒</button>
+</div></nav>
+
+<main class="max-w-5xl mx-auto px-4 py-6">
+<!-- ===== BERANDA ===== -->
+<section id="s-home" class="sec on">
+<div class="hero rounded-3xl p-8 md:p-12 text-white">
+<h1 class="text-3xl md:text-4xl font-extrabold leading-tight">FaraidMath: Belajar Pecahan &amp; Perbandingan dengan Nilai Keadilan Islam</h1>
+<p class="mt-3 text-slate-300 max-w-xl">Matematika SMP/MTs Kelas VII lewat pembagian waris (faraid) dan kadar zakat.</p>
+<div class="mt-6 flex gap-3 flex-wrap"><button class="btn g" onclick="go('materi')">Pelajari Materi</button><button class="btn o" onclick="go('kuis')">Mulai Kuis</button></div></div>
+<h3 class="mt-6">Alur belajar</h3>
+<div class="grid md:grid-cols-4 gap-3">
+<div class="card"><b>1. Tadabbur</b><p class="text-sm">QS. An-Nisa: 11–12 dan QS. At-Taubah: 103.</p></div>
+<div class="card"><b>2. Pahami materi</b><p class="text-sm">Pecahan dan perbandingan, dengan contoh waris &amp; zakat.</p></div>
+<div class="card"><b>3. Coba simulator</b><p class="text-sm">Lab Faraid &amp; Zakat Mini.</p></div>
+<div class="card"><b>4. Kerjakan kuis</b><p class="text-sm">12 soal kontekstual Islami.</p></div></div>
+</section>
+
+<!-- ===== MATERI ===== -->
+<section id="s-materi" class="sec">
+<div class="flex flex-wrap gap-2 mb-4" id="subtabs">
+<button class="st on" data-t="t1">Tadabbur Dalil</button><button class="st" data-t="t2">Materi Pecahan</button><button class="st" data-t="t3">Materi Perbandingan</button><button class="st" data-t="t4">Simulator</button></div>
+
+<div id="t1" class="card mt">
+<h3 style="margin-top:0">QS. An-Nisa: 11 (potongan)</h3>
+<p class="ar">لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</p>
+<p>Bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan, sehingga rasionya $2:1$.</p>
+<h3>QS. At-Taubah: 103 (potongan)</h3>
+<p class="ar">خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا</p>
+<p>Ambillah zakat dari sebagian harta mereka untuk membersihkan dan menyucikan mereka.</p>
+<div class="box text-sm">Salin teks lengkap ayat dan terjemahan Kemenag RI dari quran.kemenag.go.id, lalu tempel di bagian ini sebelum dipublikasikan.</div>
+<h3>Bagian pecahan Ashabul Furudh</h3>
+<div class="overflow-x-auto"><table><tr><th>Pecahan</th><th>Penerima &amp; syarat singkat</th></tr>
+<tr><td>$\frac{1}{2}$</td><td>Suami (tanpa anak); anak perempuan tunggal</td></tr>
+<tr><td>$\frac{1}{4}$</td><td>Suami (ada anak); istri (tanpa anak)</td></tr>
+<tr><td>$\frac{1}{8}$</td><td>Istri (ada anak)</td></tr>
+<tr><td>$\frac{2}{3}$</td><td>Dua anak perempuan atau lebih (tanpa anak laki-laki)</td></tr>
+<tr><td>$\frac{1}{3}$</td><td>Ibu (tanpa anak)</td></tr>
+<tr><td>$\frac{1}{6}$</td><td>Ibu dan ayah (ada anak)</td></tr></table></div>
+<p class="text-sm">Setiap bagian adalah pecahan dari total harta $=1$. Menjumlahkannya memakai KPK penyebut, dan sisanya dibagi dengan perbandingan.</p>
+</div>
+
+<div id="t2" class="card mt" style="display:none">
+<h3 style="margin-top:0">1. Pengertian pecahan</h3>
+<p>Pecahan $\frac{a}{b}$: $a$ pembilang (bagian yang diambil), $b$ penyebut (banyak bagian sama besar), $b\neq0$. Pecahan senilai diperoleh dengan mengalikan atau membagi pembilang dan penyebut dengan bilangan yang sama: $\frac{1}{8}=\frac{2}{16}=\frac{3}{24}$.</p>
+<div class="box"><b>Visualisasi.</b> Geser pembilang dan pilih penyebut.
+<div class="flex gap-3 items-center flex-wrap mt-2"><input id="vn" type="range" min="0" max="8" value="1"><select id="vd" class="in" style="width:auto"><option>2</option><option>3</option><option>4</option><option>6</option><option selected>8</option></select><span id="vt" class="font-semibold"></span></div>
+<div id="vbar" class="flex h-12 rounded-xl overflow-hidden border border-slate-300 mt-2"></div></div>
+<h3>2. Pecahan, desimal, dan persen (kadar zakat)</h3>
+<div class="overflow-x-auto"><table><tr><th>Zakat</th><th>Persen</th><th>Pecahan</th><th>Desimal</th></tr>
+<tr><td>Mal (harta, tabungan, emas)</td><td>$2{,}5\%$</td><td>$\frac{2{,}5}{100}=\frac{1}{40}$</td><td>$0{,}025$</td></tr>
+<tr><td>Pertanian, irigasi berbiaya</td><td>$5\%$</td><td>$\frac{5}{100}=\frac{1}{20}$</td><td>$0{,}05$</td></tr>
+<tr><td>Pertanian, tadah hujan</td><td>$10\%$</td><td>$\frac{10}{100}=\frac{1}{10}$</td><td>$0{,}1$</td></tr></table></div>
+<p>Langkah: persen $\to$ pecahan per 100 $\to$ sederhanakan dengan FPB. Desimal $=$ persen $\div100$.</p>
+<h3>3. Penjumlahan &amp; pengurangan (KPK / Ashlul Masalah)</h3>
+<p>Langkah: (1) cari KPK penyebut, (2) ubah tiap pecahan ke penyebut KPK, (3) jumlahkan atau kurangkan pembilangnya, (4) sederhanakan.</p>
+<div class="box"><b>Kasus waris.</b> Harta bersih Rp240.000.000. Ahli waris: istri $\frac{1}{8}$, ibu $\frac{1}{6}$, dan 1 anak laki-laki (ashabah).<br>
+KPK dari $8=2^3$ dan $6=2\cdot3$ adalah $2^3\cdot3=24$.<br>
+$\frac{1}{8}=\frac{3}{24}$, $\frac{1}{6}=\frac{4}{24}$, jadi $\frac{3}{24}+\frac{4}{24}=\frac{7}{24}$.<br>
+Sisa untuk anak: $1-\frac{7}{24}=\frac{24}{24}-\frac{7}{24}=\frac{17}{24}$.<br>
+Istri $=\frac{3}{24}\times240\text{ jt}=$ Rp30.000.000; ibu $=$ Rp40.000.000; anak $=$ Rp170.000.000.</div>
+<h3>4. Perkalian &amp; pembagian</h3>
+<p>Kali: $\frac{a}{b}\times\frac{c}{d}=\frac{a\times c}{b\times d}$. Bagi: $\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}$ (kalikan kebalikan pembagi).</p>
+<div class="box"><b>Waris:</b> bagian ibu $\frac{1}{6}\times$ Rp120.000.000 $=$ Rp20.000.000.<br>
+<b>Fidyah:</b> 1 hari $\frac{3}{4}$ kg beras. Untuk 6 hari: $6\times\frac{3}{4}=\frac{18}{4}=4\frac{1}{2}$ kg.<br>
+<b>Zakat fitrah:</b> 10 kg beras dibagi paket $\frac{5}{2}$ kg: $10\div\frac{5}{2}=10\times\frac{2}{5}=4$ paket.</div>
+<h3>5. Jenis pecahan dan cara mengubahnya</h3>
+<ul class="list-disc pl-5"><li><b>Pecahan biasa</b>: pembilang lebih kecil dari penyebut, misalnya $\frac{3}{4}$.</li><li><b>Pecahan tak wajar</b>: pembilang $\ge$ penyebut, misalnya $\frac{7}{4}$.</li><li><b>Pecahan campuran</b>: bilangan bulat dan pecahan, misalnya $1\frac{3}{4}$.</li></ul>
+<div class="box"><b>Campuran $\to$ biasa:</b> kalikan bilangan bulat dengan penyebut, tambahkan pembilang, penyebut tetap. $2\frac{1}{2}=\frac{2\times2+1}{2}=\frac{5}{2}$.<br>
+<b>Biasa $\to$ campuran:</b> bagi pembilang dengan penyebut. $\frac{7}{4}$: $7\div4=1$ sisa $3$, jadi $1\frac{3}{4}$.<br>
+<b>Contoh Islami:</b> takaran zakat fitrah $2\frac{1}{2}$ kg $=\frac{5}{2}$ kg.</div>
+<h3>6. FPB dan KPK dengan faktorisasi prima</h3>
+<p><b>Faktorisasi prima</b>: uraikan bilangan menjadi perkalian bilangan prima (pohon faktor). $24=2\times2\times2\times3$, $40=2\times2\times2\times5$.</p>
+<p><b>FPB</b> (menyederhanakan pecahan): ambil faktor <i>sekutu</i> dengan pangkat terkecil. FPB$(24,40)=2^3=8$. Maka $\frac{24}{40}=\frac{24\div8}{40\div8}=\frac{3}{5}$.</p>
+<p><b>KPK</b> (menyamakan penyebut): ambil <i>semua</i> faktor dengan pangkat terbesar. KPK$(8,6)$: $8=2^3$, $6=2\times3$, jadi KPK $=2^3\times3=24$. Dalam faraid, KPK ini disebut <b>Ashlul Masalah</b>.</p>
+<h3>7. Membandingkan dan mengurutkan pecahan</h3>
+<div class="box">Urutkan $\frac{1}{8},\frac{1}{6},\frac{1}{4}$. Samakan penyebut menjadi 24: $\frac{3}{24},\frac{4}{24},\frac{6}{24}$. Karena $3<4<6$, maka $\frac{1}{8}<\frac{1}{6}<\frac{1}{4}$. Artinya bagian ibu $\frac{1}{6}$ lebih besar dari bagian istri $\frac{1}{8}$ ketika pewaris punya anak.</div>
+<p>Cara cepat: kali silang. $\frac{a}{b}$ dan $\frac{c}{d}$: bandingkan $a\times d$ dengan $c\times b$.</p>
+<h3>8. Soal cerita pecahan campuran</h3>
+<div class="box">Lumbung desa menyimpan $5\frac{1}{2}$ kuintal beras, lalu $2\frac{3}{4}$ kuintal disedekahkan. Sisa: $\frac{11}{2}-\frac{11}{4}=\frac{22}{4}-\frac{11}{4}=\frac{11}{4}=2\frac{3}{4}$ kuintal.</div>
+<h3>9. Syarat zakat mal dan kesalahan umum</h3>
+<p>Zakat mal wajib bila harta mencapai <b>nisab</b> (setara 85 gram emas) dan sudah dimiliki satu tahun (<b>haul</b>). Cek ketentuan terbaru di BAZNAS.</p>
+<ul class="list-disc pl-5"><li>Menjumlahkan penyebut ($\frac{1}{8}+\frac{1}{6}\neq\frac{2}{14}$). Penyebut harus disamakan dulu.</li><li>Lupa menyederhanakan hasil akhir.</li><li>Saat membagi pecahan, lupa membalik pecahan pembagi.</li><li>Jumlah seluruh bagian waris harus sama dengan $1$ (atau total harta). Gunakan ini untuk memeriksa jawaban.</li></ul>
+</div>
+
+<div id="t3" class="card mt" style="display:none">
+<h3 style="margin-top:0">1. Perbandingan dan penyederhanaan</h3>
+<p>Perbandingan $a:b$ disederhanakan dengan membagi kedua suku dengan FPB. Zakat mal $2{,}5\%$ terhadap total harta: $2{,}5:100=25:1000=1:40$. Contoh daging kurban: bagian shohibul kurban : kerabat : fakir $=1:1:1$, tiap bagian $\frac{1}{3}$.</p>
+<h3>2. Senilai &amp; berbalik nilai</h3>
+<div class="box"><b>Senilai</b> (makin banyak, makin banyak): 3 jiwa butuh 7,5 kg beras, maka 5 jiwa butuh $\frac{5}{3}\times7{,}5=12{,}5$ kg.<br>
+<b>Berbalik nilai</b> (makin banyak, makin sedikit): stok beras cukup untuk 20 penerima selama 6 hari. Untuk 30 penerima: $\frac{20}{30}\times6=4$ hari. Rumus: $a_1\times b_1=a_2\times b_2$.</div>
+<h3>3. Pembagian berdasarkan rasio ($2:1$, QS. An-Nisa: 11)</h3>
+<p>Bagian $=\frac{\text{rasio bagian}}{\text{total rasio}}\times\text{total nilai}$.</p>
+<div class="box">Sisa harta Rp180.000.000 untuk 1 anak laki-laki dan 1 anak perempuan, rasio $2:1$. Total bagian $=2+1=3$.<br>
+Anak laki-laki $=\frac{2}{3}\times180\text{ jt}=$ Rp120.000.000.<br>Anak perempuan $=\frac{1}{3}\times180\text{ jt}=$ Rp60.000.000.</div>
+<h3>4. Perbandingan sebagai pecahan</h3>
+<p>Perbandingan $a:b$ berarti total $a+b$ bagian, sehingga bagian pertama $=\frac{a}{a+b}$ dan bagian kedua $=\frac{b}{a+b}$. Rasio $2:1$ sama dengan $\frac{2}{3}$ dan $\frac{1}{3}$ dari total.</p>
+<h3>5. Perbandingan tiga suku $a:b:c$</h3>
+<div class="box">Sedekah Rp600.000 dibagikan kepada 3 panti dengan rasio $1:2:3$. Total bagian $=1+2+3=6$; satu bagian $=600.000\div6=$ Rp100.000. Hasil: Rp100.000, Rp200.000, Rp300.000 (jumlahnya kembali Rp600.000).</div>
+<h3>6. Langkah menyelesaikan senilai dan berbalik nilai</h3>
+<ol class="list-decimal pl-5"><li>Tentukan jenisnya. Jika satu besaran naik dan besaran lain ikut naik, maka senilai. Jika satu naik dan lainnya turun, maka berbalik nilai.</li><li>Senilai: $\frac{a_1}{a_2}=\frac{b_1}{b_2}$. Berbalik nilai: $a_1\times b_1=a_2\times b_2$.</li><li>Hitung, lalu cek apakah hasilnya masuk akal.</li></ol>
+<h3>7. Contoh gabungan: pecahan dan rasio dalam satu kasus waris</h3>
+<div class="box">Harta bersih Rp360.000.000. Ahli waris: istri, ibu, 2 anak laki-laki, 1 anak perempuan.<br>
+<b>Langkah 1.</b> Ada anak, maka istri $\frac{1}{8}=\frac{3}{24}$ dan ibu $\frac{1}{6}=\frac{4}{24}$. Istri $=$ Rp45.000.000; ibu $=$ Rp60.000.000.<br>
+<b>Langkah 2.</b> Sisa $=1-\frac{7}{24}=\frac{17}{24}$, sehingga $\frac{17}{24}\times360\text{ jt}=$ Rp255.000.000.<br>
+<b>Langkah 3.</b> Rasio anak $2:2:1$, total $5$ bagian; satu bagian $=255\text{ jt}\div5=$ Rp51.000.000. Tiap anak laki-laki Rp102.000.000; anak perempuan Rp51.000.000.<br>
+<b>Cek:</b> $45+60+102+102+51=360$ juta.</div>
+<h3>8. Kesalahan umum</h3>
+<ul class="list-disc pl-5"><li>Menulis urutan rasio terbalik ($1:40$ bukan $40:1$).</li><li>Memakai total rasio yang salah. Total harus dijumlahkan dari semua bagian, termasuk anak laki-laki yang jumlahnya lebih dari satu (tiap anak laki-laki bernilai 2 bagian).</li><li>Tertukar antara senilai dan berbalik nilai.</li></ul>
+</div>
+
+<div id="t4" class="mt" style="display:none">
+<div class="card mb-4"><b class="text-emerald-800">Kalkulator Faraid Mini</b>
+<div class="grid sm:grid-cols-2 gap-3 mt-3">
+<label>Total harta bersih (Rp)<input id="hv" type="number" min="0" value="240000000" class="in"></label>
+<label>Pasangan<select id="sp" class="in"><option value="">Tidak ada</option><option value="S">Suami</option><option value="I">Istri</option></select></label>
+<label><input id="ay" type="checkbox"> Ayah</label><label><input id="ib" type="checkbox"> Ibu</label>
+<label>Anak laki-laki<input id="nl" type="number" min="0" value="1" class="in"></label>
+<label>Anak perempuan<input id="np" type="number" min="0" value="0" class="in"></label></div>
+<button class="btn mt-3" onclick="faraid()">Hitung</button><div id="fo" class="mt-3 overflow-x-auto"></div></div>
+<div class="card"><b class="text-emerald-800">Kalkulator Konversi Zakat</b>
+<div class="grid sm:grid-cols-2 gap-3 mt-3">
+<label>Nominal harta / hasil panen<input id="zv" type="number" min="0" value="80000000" class="in"></label>
+<label>Jenis zakat<select id="zt" class="in"><option value="1,40,2.5,0.025">Mal 2,5%</option><option value="1,20,5,0.05">Pertanian irigasi 5%</option><option value="1,10,10,0.1">Pertanian tadah hujan 10%</option></select></label></div>
+<button class="btn mt-3" onclick="zakat()">Hitung</button><div id="zo" class="mt-3"></div></div>
+</div>
+</section>
+
+<!-- ===== KUIS ===== -->
+<section id="s-kuis" class="sec">
+<div id="qform">
+<div class="card mb-4"><b class="text-emerald-800">Identitas siswa</b>
+<div class="grid sm:grid-cols-3 gap-3 mt-2"><input id="qn" class="in" placeholder="Nama lengkap"><input id="qk" class="in" placeholder="Kelas (mis. VII-A)"><input id="qa" class="in" type="number" min="1" placeholder="No. absen"></div></div>
+<div id="qs" class="grid gap-3"></div>
+<div class="card mt-4"><label class="font-semibold">Refleksi: nilai Islam apa yang kamu pelajari dari materi hari ini?</label><textarea id="qr" rows="3" class="in mt-2"></textarea></div>
+<button class="btn g mt-4" onclick="submitQ()">Kirim Jawaban</button></div>
+<div id="qdone" class="card hidden text-center"></div>
+</section>
+
+<!-- ===== ADMIN ===== -->
+<section id="s-admin" class="sec">
+<div id="alogin" class="card max-w-sm mx-auto"><b>Panel Guru</b><input id="pin" type="password" class="in mt-3" placeholder="PIN" onkeydown="if(event.key==='Enter')login()"><button class="btn mt-3" onclick="login()">Masuk</button><p id="perr" class="text-red-600 text-sm"></p></div>
+<div id="apanel" class="hidden">
+<div class="flex flex-wrap gap-2 mb-3"><button class="st on" data-a="a1">Rekap Data</button>
+<button class="btn ml-auto" onclick="xl()">Download Excel (.xlsx)</button><button class="btn o" onclick="pull()">Tarik dari Google Sheets</button><button class="btn o" onclick="clearData()">Hapus Data Uji Coba</button></div>
+<div id="a1" class="am"></div></div>
+</section>
+</main>
+
+<div id="setp" class="card hidden fixed top-14 right-3 z-50 w-72 text-sm">
+<b>Mode tampilan</b><div class="flex gap-2 mt-2"><button class="st" onclick="setDark(false)">☀ Terang</button><button class="st" onclick="setDark(true)">🌙 Gelap</button></div>
+<p class="mt-3 font-semibold">Tema warna</p><div id="sw" class="flex flex-wrap gap-2"></div>
+<div class="flex gap-4 mt-2"><label>Utama <input type="color" id="cp"></label><label>Aksen <input type="color" id="ca"></label></div>
+<hr class="my-3" style="border-color:var(--bd)"><b>Musik latar</b>
+<div class="flex items-center gap-2 mt-2"><button class="btn" id="mb" onclick="toggleMusic()">▶ Putar</button><span>🔈</span><input id="vol" type="range" min="0" max="100" value="35" class="flex-1"><span>🔊</span></div>
+<button class="btn o mt-3" onclick="resetTheme()">Atur ulang tema</button></div>
+<!-- ===== MODAL SHARE ===== -->
+<div id="modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+<div class="card max-w-sm w-full text-center"><b class="text-emerald-800">Bagikan FaraidMath</b>
+<input id="lnk" class="in mt-3" readonly><div class="flex gap-2 justify-center mt-2"><button class="btn" onclick="navigator.clipboard.writeText(lnk.value);this.textContent='Tersalin'">Salin Link</button></div>
+<div id="qr" class="flex justify-center my-4"></div>
+<button class="btn g" onclick="dlQR()">Download QR Code (PNG)</button> <button class="btn o" onclick="modal.style.display='none'">Tutup</button></div></div>
+
+<script>
+/* ======= KONFIGURASI ======= */
+const PIN = "admin2026";            // <-- GANTI PIN ADMIN DI SINI
+const GOOGLE_SCRIPT_URL = "";       // <-- tempel URL Web App Apps Script di sini
+const KEY = "faraidmath_data";
+
+/* ======= SOAL KUIS ======= */
+const Q=[
+{q:"Zakat mal sebesar $2{,}5\\%$ jika ditulis pecahan paling sederhana adalah ...",o:["$\\frac{1}{20}$","$\\frac{1}{40}$","$\\frac{1}{25}$","$\\frac{1}{4}$"],k:1,p:"2,5/100 = 25/1000 = 1/40."},
+{q:"Zakat pertanian tadah hujan sebesar $10\\%$ ditulis desimal ...",o:["$0{,}01$","$0{,}1$","$1$","$0{,}25$"],k:1,p:"10 ÷ 100 = 0,1."},
+{q:"Harta tabungan Rp80.000.000 sudah mencapai nisab. Zakat mal yang dibayar ...",o:["Rp1.000.000","Rp2.000.000","Rp2.500.000","Rp4.000.000"],k:1,p:"1/40 × 80.000.000 = 2.000.000."},
+{q:"Istri mendapat $\\frac{1}{8}$ dan ibu $\\frac{1}{6}$. KPK penyebutnya (Ashlul Masalah) adalah ...",o:["$12$","$24$","$48$","$14$"],k:1,p:"KPK 8 dan 6 = 24."},
+{q:"$\\frac{1}{8}+\\frac{1}{6}=\\ ...$",o:["$\\frac{2}{14}$","$\\frac{7}{24}$","$\\frac{1}{7}$","$\\frac{5}{24}$"],k:1,p:"3/24 + 4/24 = 7/24."},
+{q:"Setelah istri $\\frac{1}{8}$ dan ibu $\\frac{1}{6}$, sisa harta untuk anak laki-laki ...",o:["$\\frac{7}{24}$","$\\frac{17}{24}$","$\\frac{13}{24}$","$\\frac{15}{24}$"],k:1,p:"1 − 7/24 = 17/24."},
+{q:"Fidyah sehari $\\frac{3}{4}$ kg beras. Untuk 6 hari dibutuhkan ...",o:["$4\\frac{1}{2}$ kg","$3\\frac{3}{4}$ kg","$5$ kg","$4$ kg"],k:0,p:"6 × 3/4 = 18/4 = 4½."},
+{q:"10 kg beras dibagi menjadi paket $\\frac{5}{2}$ kg. Banyak paket ...",o:["$2$","$4$","$25$","$8$"],k:1,p:"10 ÷ 5/2 = 10 × 2/5 = 4."},
+{q:"3 jiwa membutuhkan 7,5 kg beras zakat fitrah. Untuk 5 jiwa dibutuhkan ... (senilai)",o:["$10$ kg","$12{,}5$ kg","$15$ kg","$11$ kg"],k:1,p:"7,5 ÷ 3 = 2,5 per jiwa; × 5 = 12,5."},
+{q:"Stok beras cukup untuk 20 penerima selama 6 hari. Jika penerima 30 orang, stok habis dalam ... (berbalik nilai)",o:["$9$ hari","$4$ hari","$5$ hari","$3$ hari"],k:1,p:"20 × 6 = 30 × x, x = 4."},
+{q:"Sisa waris Rp180.000.000 dibagi anak laki-laki dan anak perempuan (rasio $2:1$). Bagian anak laki-laki ...",o:["Rp90.000.000","Rp100.000.000","Rp120.000.000","Rp60.000.000"],k:2,p:"2/3 × 180 jt = 120 jt."},
+{q:"Sisa waris Rp90.000.000 dibagi 2 anak laki-laki dan 1 anak perempuan (rasio $2:1$). Bagian anak perempuan ...",o:["Rp30.000.000","Rp18.000.000","Rp22.500.000","Rp36.000.000"],k:1,p:"Total bagian 2+2+1 = 5; 1/5 × 90 jt = 18 jt."}];
+const L="ABCD";
+
+/* ======= UTIL ======= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mj=el=>renderMathInElement(el||document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const g=(a,b)=>b?g(b,a%b):Math.abs(a), lcm=(a,b)=>a*b/g(a,b);
+const red=([n,d])=>{const k=g(n,d)||1;return[n/k,d/k]};
+const add=(a,b)=>red([a[0]*b[1]+b[0]*a[1],a[1]*b[1]]), mul=(a,b)=>red([a[0]*b[0],a[1]*b[1]]);
+const sub=(a,b)=>add(a,[-b[0],b[1]]);
+const F=([n,d])=>d==1?`$${n}$`:`$\\frac{${n}}{${d}}$`;
+const plain=s=>s.replace(/\\frac\{(\d+)\}\{(\d+)\}/g,"$1/$2").replace(/\{,\}/g,",").replace(/\\%/g,"%").replace(/\$|\\ |\\/g,"");
+
+/* ======= NAVIGASI ======= */
+function go(id){document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));scrollTo(0,0)}
+function tabs(sel,attr,cls){document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(sel).forEach(x=>{x.classList.toggle("on",x===b);const t=$(x.dataset[attr]);t.style.display=x===b?"block":"none";t.classList.toggle("hidden",x!==b)})})}
+tabs("#subtabs .st","t");tabs("#s-admin [data-a]","a");
+
+/* ======= VISUALISASI PECAHAN ======= */
+function vis(){const d=+$("vd").value;$("vn").max=d;const n=Math.min(+$("vn").value,d);
+ $("vbar").innerHTML=Array.from({length:d},(_,i)=>`<div style="flex:1;background:${i<n?"var(--a)":"var(--card)"};border-right:1px solid #94A3B8"></div>`).join("");
+ $("vt").innerHTML=`${F([n,d])} bagian terisi (${(n/d*100).toFixed(1).replace(".",",")}%)`;mj($("vt"))}
+$("vn").oninput=$("vd").onchange=vis;
+
+/* ======= KALKULATOR FARAID ======= */
+function faraid(){
+ const h=+$("hv").value||0,sp=$("sp").value,ay=$("ay").checked,ib=$("ib").checked,Lk=+$("nl").value||0,P=+$("np").value||0,c=Lk+P>0;
+ const H=[];let note="";
+ if(sp=="S")H.push({n:"Suami",f:c?[1,4]:[1,2]});
+ if(sp=="I")H.push({n:"Istri",f:c?[1,8]:[1,4]});
+ if(ib)H.push({n:"Ibu",f:c?[1,6]:[1,3]});
+ if(ay&&c)H.push({n:"Ayah",f:[1,6]});
+ if(!Lk&&P)H.push({n:P+" Anak Perempuan",f:P==1?[1,2]:[2,3]});
+ let S=H.reduce((a,x)=>add(a,x.f),[0,1]);
+ if(S[0]>S[1]){H.forEach(x=>x.f=mul(x.f,[S[1],S[0]]));note="Jumlah bagian melebihi 1, sehingga dilakukan 'aul (bagian dikecilkan secara proporsional).";S=[1,1]}
+ const r=sub([1,1],S);
+ if(r[0]>0){
+  if(Lk){const u=2*Lk+P;H.push({n:Lk+" Anak Laki-laki (ashabah)",f:mul(r,[2*Lk,u])});if(P)H.push({n:P+" Anak Perempuan (ashabah, rasio 2:1)",f:mul(r,[P,u])})}
+  else if(ay){const a=H.find(x=>x.n=="Ayah");if(a)a.f=add(a.f,r);else H.push({n:"Ayah (ashabah)",f:r})}
+  else if(H.length){const t=H.filter(x=>x.n!="Suami"&&x.n!="Istri"),T=t.length?t:H,s=T.reduce((a,x)=>add(a,x.f),[0,1]);
+   T.forEach(x=>x.f=add(x.f,mul(r,mul(x.f,[s[1],s[0]]))));note="Ada sisa tanpa ashabah, sehingga dilakukan radd (sisa dikembalikan secara proporsional)."}}
+ if(!H.length){$("fo").innerHTML="<p class='text-red-600'>Pilih minimal satu ahli waris.</p>";return}
+ const am=H.reduce((a,x)=>lcm(a,x.f[1]),1);
+ $("fo").innerHTML=`<p><b>KPK penyebut (Ashlul Masalah) = ${am}</b></p><table><tr><th>Ahli waris</th><th>Bagian</th><th>Bagian/${am}</th><th>Rupiah</th></tr>`+
+  H.map(x=>`<tr><td>${esc(x.n)}</td><td>${F(x.f)}</td><td>${x.f[0]*am/x.f[1]}/${am}</td><td>${rp(h*x.f[0]/x.f[1])}</td></tr>`).join("")+`</table>`+(note?`<p class="box text-sm">${note}</p>`:"");
+ mj($("fo"))}
+
+/* ======= KALKULATOR ZAKAT ======= */
+function zakat(){const[a,b,pc,dc]=$("zt").value.split(",").map(Number),v=+$("zv").value||0;
+ $("zo").innerHTML=`<div class="box">Pecahan: ${F([a,b])} &nbsp; Persen: ${String(pc).replace(".",",")}% &nbsp; Desimal: ${String(dc).replace(".",",")}<br>Langkah: ${F([a,b])} × ${rp(v)} = ${rp(v/b)}<br><b>Zakat wajib dibayar: ${rp(v*a/b)}</b></div>`;mj($("zo"))}
+
+/* ======= KUIS ======= */
+$("qs").innerHTML=Q.map((q,i)=>`<div class="card"><p class="font-semibold">${i+1}. ${q.q}</p>`+q.o.map((o,j)=>`<label class="block py-1"><input type="radio" name="q${i}" value="${j}"> ${L[j]}. ${o}</label>`).join("")+`</div>`).join("");
+const rows=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+async function submitQ(){
+ const nama=$("qn").value.trim(),kelas=$("qk").value.trim(),absen=$("qa").value.trim();
+ if(!nama||!kelas||!absen)return alert("Lengkapi Nama, Kelas, dan No. Absen terlebih dahulu.");
+ const jw=Q.map((_,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
+ if(jw.includes(-1))return alert("Masih ada soal yang belum dijawab: no. "+(jw.indexOf(-1)+1));
+ const benar=jw.filter((v,i)=>v===Q[i].k).length,skor=Math.round(benar/Q.length*100);
+ const row={t:new Date().toLocaleString("id-ID"),nama,kelas,absen,skor,benar,jw,refleksi:$("qr").value.trim()};
+ try{const d=rows();d.push(row);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+ if(GOOGLE_SCRIPT_URL){try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(row)})}catch(e){}}
+ $("qform").classList.add("hidden");$("qdone").classList.remove("hidden");
+ $("qdone").innerHTML=`<h2 class="text-xl font-extrabold text-emerald-800">Alhamdulillah!</h2><p>Jawaban Anda atas nama <b>${esc(nama)}</b> telah berhasil direkam dan dikirim ke Guru.</p><p>Soal terjawab: ${Q.length}/${Q.length}. Skor akan disampaikan oleh Guru.</p>`}
+
+/* ======= ADMIN ======= */
+function login(){if($("pin").value===PIN){$("alogin").classList.add("hidden");$("apanel").classList.remove("hidden");render()}else $("perr").textContent="PIN salah."}
+function render(){const R=rows(),s=R.map(r=>+r.skor),avg=s.length?(s.reduce((a,b)=>a+b,0)/s.length).toFixed(1):"-";
+ $("a1").innerHTML=`<div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">${[["Peserta",R.length],["Rata-rata",avg],["Tertinggi",s.length?Math.max(...s):"-"],["Terendah",s.length?Math.min(...s):"-"]].map(([a,b])=>`<div class="card text-center"><div class="text-2xl font-extrabold text-emerald-800">${b}</div><div class="text-sm">${a}</div></div>`).join("")}</div>
+ <div class="overflow-x-auto card"><table><tr><th>No</th><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Skor</th><th>Benar</th>${Q.map((_,i)=>`<th>Q${i+1}</th>`).join("")}<th>Refleksi</th></tr>`+
+ R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.t)}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${esc(r.absen)}</td><td>${r.skor}</td><td>${r.benar}</td>${Q.map((q,j)=>`<td>${L[r.jw[j]]||"-"}${r.jw[j]==q.k?"✓":"✗"}</td>`).join("")}<td>${esc(r.refleksi)}</td></tr>`).join("")+`</table></div>`;}
+async function pull(){if(!GOOGLE_SCRIPT_URL)return alert("Isi GOOGLE_SCRIPT_URL di bagian atas kode terlebih dahulu.");
+ try{const r=await (await fetch(GOOGLE_SCRIPT_URL+"?pin="+encodeURIComponent(PIN))).json();
+  if(!Array.isArray(r))return alert("Gagal: "+(r.error||"respons tidak valid"));
+  const d=rows(),have=new Set(d.map(x=>x.t+x.nama));r.forEach(x=>{if(!have.has(x.t+x.nama))d.push(x)});
+  localStorage.setItem(KEY,JSON.stringify(d));render()}catch(e){alert("Gagal menarik data: "+e.message)}}
+function clearData(){if(confirm("Hapus semua data lokal di perangkat ini?")){localStorage.removeItem(KEY);render()}}
+function xl(){const R=rows();
+ const a=R.map((r,i)=>{const o={No:i+1,"Waktu Submit":r.t,"Nama Lengkap":r.nama,Kelas:r.kelas,"No. Absen":r.absen,"Skor (0-100)":r.skor,"Jumlah Benar":r.benar};
+  Q.forEach((q,j)=>o["Q"+(j+1)]=(L[r.jw[j]]||"-")+(r.jw[j]==q.k?" (Benar)":" (Salah)"));o.Refleksi=r.refleksi;return o});
+ const b=Q.map((q,j)=>({No:j+1,Soal:plain(q.q),Kunci:L[q.k]+". "+plain(q.o[q.k]),Pembahasan:q.p}));
+ const wb=XLSX.utils.book_new();
+ [[a,"Rekap Nilai & Jawaban"]].forEach(([d,n])=>{const ws=XLSX.utils.json_to_sheet(d);
+  ws["!cols"]=Object.keys(d[0]||{No:1}).map(c=>({wch:Math.min(60,Math.max(c.length,...d.map(r=>String(r[c]??"").length))+2)}));XLSX.utils.book_append_sheet(wb,ws,n)});
+ XLSX.writeFile(wb,"Database_Nilai_Kuis_FaraidMath.xlsx")}
+
+/* ======= SHARE / QR ======= */
+let qrObj;
+function openShare(){$("lnk").value=window.location.href;$("modal").style.display="flex";$("qr").innerHTML="";qrObj=new QRCode($("qr"),{text:window.location.href,width:220,height:220})}
+function dlQR(){const c=$("qr").querySelector("canvas");if(!c)return;const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="QR_FaraidMath.png";a.click()}
+
+/* ======= TEMA, MODE GELAP & MUSIK ======= */
+const MUSIC_URL=""; // isi mis. "musik.mp3" jika ingin lagu sendiri; kosong = musik instrumental otomatis
+const THEMES=[["Zamrud","#0F766E","#F59E0B"],["Samudra","#1D4ED8","#F59E0B"],["Royal","#6D28D9","#FBBF24"],["Marun","#9F1239","#FBBF24"],["Hutan","#166534","#F97316"],["Senja","#C2410C","#0EA5E9"]];
+const T={p:THEMES[0][1],a:THEMES[0][2],dark:false,vol:35};
+const mix=(h,w)=>{const n=parseInt(h.slice(1),16);return"#"+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(255-v)*w).toString(16).padStart(2,"0")).join("")};
+function applyTheme(){const r=document.documentElement;r.classList.toggle("dark",T.dark);r.style.setProperty("--p",T.p);r.style.setProperty("--a",T.a);
+ r.style.setProperty("--pt",T.dark?mix(T.p,.55):T.p);$("cp").value=T.p;$("ca").value=T.a;$("vol").value=T.vol;try{localStorage.setItem("fm_theme",JSON.stringify(T))}catch(e){}}
+$("sw").innerHTML=THEMES.map((t,i)=>`<button title="${t[0]}" onclick="pick(${i})" style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%);border:2px solid var(--bd)"></button>`).join("");
+function pick(i){T.p=THEMES[i][1];T.a=THEMES[i][2];applyTheme()}
+$("cp").oninput=e=>{T.p=e.target.value;applyTheme()};$("ca").oninput=e=>{T.a=e.target.value;applyTheme()};
+function setDark(d){T.dark=d;applyTheme()}
+function resetTheme(){T.p=THEMES[0][1];T.a=THEMES[0][2];T.dark=false;applyTheme()}
+function togglePanel(){$("setp").classList.toggle("hidden")}
+try{Object.assign(T,JSON.parse(localStorage.getItem("fm_theme")||"{}"))}catch(e){}
+let ac,master,timer,audioEl,playing=false;
+function startGen(){
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ if(!master){master=ac.createGain();master.connect(ac.destination)}master.gain.value=T.vol/100;
+ const N=[220,261.63,293.66,329.63,392,440,523.25,587.33],P=[0,2,4,5,4,2,3,1,0,2,4,7,5,4,2,3];let i=0;
+ const note=(f,t,d,v)=>{const o=ac.createOscillator(),g2=ac.createGain();o.type="sine";o.frequency.value=f;
+  g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(v,t+.1);g2.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g2);g2.connect(master);o.start(t);o.stop(t+d+.05)};
+ const step=()=>{const t=ac.currentTime+.05;note(N[P[i%16]],t,1.8,.3);if(i%4==0){note(110,t,3.2,.25);note(165,t,3.2,.18)}i++};
+ step();timer=setInterval(step,700)}
+function toggleMusic(){
+ if(playing){playing=false;clearInterval(timer);if(audioEl)audioEl.pause();$("mb").textContent="▶ Putar";return}
+ playing=true;$("mb").textContent="⏸ Jeda";
+ if(MUSIC_URL){audioEl=audioEl||Object.assign(new Audio(MUSIC_URL),{loop:true});audioEl.volume=T.vol/100;audioEl.play()}else startGen()}
+$("vol").oninput=e=>{T.vol=+e.target.value;if(master)master.gain.value=T.vol/100;if(audioEl)audioEl.volume=T.vol/100;applyTheme()};
+applyTheme();
+vis();mj();
+</script></body></html>
